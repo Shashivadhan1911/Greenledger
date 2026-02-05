@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Management - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="data-management-container">
+    <div class="page-header">
+        <h1>🗄️ Data Management</h1>
+        <p>Manage vendor data safely</p>
+    </div>
+
+    <div class="warning-card">
+        <h3>⚠️ Important Notice</h3>
+        <p>Data management operations will affect vendor records. User accounts and login credentials will be preserved.
+        </p>
+    </div>
+
+    <div class="actions-grid">
+        <div class="action-card">
+            <div class="action-icon">🗑️</div>
+            <h3>Clear Vendor Data</h3>
+            <p>Remove all vendor-related data while preserving user accounts</p>
+            <form method="post" action="#"
+                onsubmit="alert('This feature will be implemented with bulk data operations.'); return false;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Clear Data</button>
+            </form>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon">📊</div>
+            <h3>Export Data</h3>
+            <p>Download all vendor data for backup or analysis</p>
+            <a href="#" class="btn btn-primary">Export to CSV</a>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon">🔄</div>
+            <h3>Sync Records</h3>
+            <p>Synchronize vendor records with company database</p>
+            <button class="btn btn-secondary">Sync Now</button>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <h3>📈 Data Statistics</h3>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">{{ total_vendors }}</div>
+                <div class="stat-label">Total Vendors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ approved_vendors }}</div>
+                <div class="stat-label">Approved</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ pending_vendors }}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .data-management-container {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        color: #1f2937;
+        margin-bottom: 5px;
+    }
+
+    .page-header p {
+        color: #6b7280;
+        font-size: 1.1rem;
+    }
+
+    .warning-card {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-left: 4px solid #f59e0b;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .warning-card h3 {
+        color: #92400e;
+        margin-bottom: 10px;
+    }
+
+    .warning-card p {
+        color: #78350f;
+        margin: 0;
+    }
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .action-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .action-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .action-card h3 {
+        font-size: 1.4rem;
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+
+    .action-card p {
+        color: #6b7280;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+        background: #6b7280;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #4b5563;
+    }
+
+    .stats-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .stats-card h3 {
+        font-size: 1.5rem;
+        color: #1f2937;
+        margin-bottom: 20px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        border-radius: 8px;
+    }
+
+    .stat-value {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+
+        .actions-grid,
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

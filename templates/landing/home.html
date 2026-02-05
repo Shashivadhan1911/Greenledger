@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}GreenLedger - Vendor Management & ESG Compliance{% endblock %}
+
+{% block content %}
+<div class="landing-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">🌱 GreenLedger</h1>
+        <h2 class="hero-subtitle">Vendor Management & ESG Compliance Platform</h2>
+        <p class="hero-description">
+            Comprehensive vendor management system with dual-login access, approval workflows,
+            and Scope-3 carbon emission tracking for enterprise ESG compliance.
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'vendor_register' %}" class="btn btn-primary">Register as Vendor</a>
+            <a href="{% url 'owner_register' %}" class="btn btn-primary">Register as Owner</a>
+            <a href="#login" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Dual-Login System</h3>
+            <p>Separate login portals for Company Owners and Vendors with role-based access control.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Approval Workflow</h3>
+            <p>Automatic approval requests sent to company owners when vendors register.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🏢</div>
+            <h3>Company Validation</h3>
+            <p>Exact matching of company name and registration number for secure vendor onboarding.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Activity Monitoring</h3>
+            <p>Company owners can track all vendor activities in real-time with detailed logs.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>ESG Compliance</h3>
+            <p>Track Scope-3 carbon emissions with automated calculations and reporting.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Data Security</h3>
+            <p>Safe data cleanup that preserves login credentials and maintains audit trails.</p>
+        </div>
+    </div>
+</div>
+
+<div id="login" class="login-section">
+    <h2 class="section-title">Access Your Dashboard</h2>
+    <div class="login-cards">
+        <div class="login-card">
+            <div class="login-icon">👤</div>
+            <h3>Vendor Login</h3>
+            <p>Access your vendor portal to submit emissions data and view compliance status.</p>
+            <a href="{% url 'vendor_login' %}" class="btn btn-vendor">Vendor Login</a>
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">👔</div>
+            <h3>Owner Login</h3>
+            <p>Manage vendors, approve registrations, and monitor all system activities.</p>
+            <a href="{% url 'owner_login' %}" class="btn btn-owner">Owner Login</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hero Section */
+    .landing-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        margin: -20px -20px 40px -20px;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        font-weight: 400;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+        opacity: 0.95;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .btn-primary {
+        background: white;
+        color: #667eea;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+        background: white;
+        color: #667eea;
+    }
+
+    /* Features Section */
+    .features-section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        color: #1f2937;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .feature-card {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #667eea;
+    }
+
+    .feature-card p {
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+    /* Login Section */
+    .login-section {
+        padding: 60px 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, rgba(118, 75, 162, 0.03) 100%);
+        margin: 0 -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .login-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .login-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #1f2937;
+    }
+
+    .login-card p {
+        color: #6b7280;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .btn-vendor {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-vendor:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-owner {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .btn-owner:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+
+        .features-grid,
+        .login-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Vendor Profile - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Create Vendor Profile</h2>
+    <p class="subtitle">Complete your company profile to start submitting emission data</p>
+
+    <form method="post" class="emission-form">
+        {% csrf_token %}
+
+        <div class="form-section">
+            <h3>Company Information</h3>
+
+            <div class="form-group">
+                <label for="company_name">Company Name *</label>
+                <input type="text" id="company_name" name="company_name" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="registration_number">Registration Number *</label>
+                <input type="text" id="registration_number" name="registration_number" required class="form-control">
+                <small class="form-help">Company registration or tax ID number</small>
+            </div>
+
+            <div class="form-group">
+                <label for="industry">Industry *</label>
+                <input type="text" id="industry" name="industry" required class="form-control">
+                <small class="form-help">e.g., Manufacturing, Logistics, Services</small>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Address</h3>
+
+            <div class="form-group">
+                <label for="address">Street Address *</label>
+                <textarea id="address" name="address" required class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" required class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <input type="text" id="state" name="state" required class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="postal_code">Postal Code *</label>
+                <input type="text" id="postal_code" name="postal_code" required class="form-control">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Contact Information</h3>
+
+            <div class="form-group">
+                <label for="contact_person">Contact Person *</label>
+                <input type="text" id="contact_person" name="contact_person" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="contact_email">Contact Email *</label>
+                <input type="email" id="contact_email" name="contact_email" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="contact_phone">Contact Phone *</label>
+                <input type="tel" id="contact_phone" name="contact_phone" required class="form-control">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Profile</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

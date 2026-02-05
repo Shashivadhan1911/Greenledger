@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendor Login - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">👤</div>
+            <h2>Vendor Login</h2>
+            <p>Access your vendor portal</p>
+        </div>
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" class="form-control" required autofocus
+                    placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required
+                    placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Login
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? <a href="{% url 'vendor_register' %}">Register as Vendor</a></p>
+            <p><a href="{% url 'home' %}">← Back to Home</a></p>
+        </div>
+
+        <div class="login-switch">
+            <p>Are you a Company Owner?</p>
+            <a href="{% url 'owner_login' %}" class="btn btn-secondary btn-sm">Switch to Owner Login</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 450px;
+        width: 100%;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .login-header h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+    .login-header p {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .login-form {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+    }
+
+    .btn-block {
+        width: 100%;
+        display: block;
+    }
+
+    .btn-sm {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .login-footer p {
+        margin: 8px 0;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .login-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .login-switch {
+        margin-top: 25px;
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        border-radius: 8px;
+    }
+
+    .login-switch p {
+        margin-bottom: 10px;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+        .login-card {
+            padding: 30px 20px;
+        }
+
+        .login-header h2 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}

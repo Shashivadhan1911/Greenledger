@@ -1,0 +1,448 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ vendor.company_name }} - Statistics{% endblock %}
+
+{% block extra_css %}
+<style>
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .chart-container {
+        background: white;
+        backdrop-filter: blur(15px);
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        transition: all 0.3s ease;
+    }
+
+    .chart-container:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .chart-container h3 {
+        color: #667eea;
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .chart-wrapper {
+        position: relative;
+        height: 300px;
+    }
+
+    @media (max-width: 768px) {
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>📊 Vendor Statistics</h2>
+        <p>{{ vendor.company_name }} - Emissions Dashboard</p>
+        <a href="{% url 'all_vendors' %}" class="btn btn-back">← Back to Vendors</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏅</div>
+            <div class="stat-content">
+                <h3>Green Tier</h3>
+                <p class="stat-value tier-{{ vendor.tier|lower }}">{{ vendor.get_tier_display }}</p>
+                <p class="stat-detail">Score: {{ vendor.tier_score }}/100</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+                <h3>Total Emissions</h3>
+                <p class="stat-value">{{ total_emissions|floatformat:2 }} kg</p>
+                <p class="stat-detail">CO₂e (All time)</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-content">
+                <h3>Average Emissions</h3>
+                <p class="stat-value">{{ avg_emissions|floatformat:2 }} kg</p>
+                <p class="stat-detail">Per month</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+                <h3>Audit Flags</h3>
+                <p class="stat-value">{{ flagged_count }}</p>
+                <p class="stat-detail">Submissions flagged</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CHARTS SECTION ========== -->
+    <div class="charts-grid">
+        <!-- Monthly Emissions Trend -->
+        <div class="chart-container">
+            <h3>📈 Monthly Emissions Trend</h3>
+            <div class="chart-wrapper">
+                <canvas id="monthlyEmissionsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Emissions by Category -->
+        <div class="chart-container">
+            <h3>🎯 Emissions by Category</h3>
+            <div class="chart-wrapper">
+                <canvas id="categoryPieChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Usage Metrics -->
+        <div class="chart-container">
+            <h3>⚡ Usage Metrics (Last 6 Months)</h3>
+            <div class="chart-wrapper">
+                <canvas id="usageBarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Emission Breakdown -->
+        <div class="chart-container">
+            <h3>📊 Emission Breakdown by Source</h3>
+            <div class="chart-wrapper">
+                <canvas id="emissionBreakdownChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="emissions-table">
+        <h3>Recent Submissions</h3>
+        {% if emission_logs %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Electricity (kWh)</th>
+                    <th>Fuel (L)</th>
+                    <th>Transport (km)</th>
+                    <th>Total CO₂e (kg)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in emission_logs %}
+                <tr class="{% if log.variance_flag %}flagged{% endif %}">
+                    <td>{{ log.reporting_month }}/{{ log.reporting_year }}</td>
+                    <td>{{ log.electricity_usage }}</td>
+                    <td>{{ log.fuel_usage }}</td>
+                    <td>{{ log.transport_distance }}</td>
+                    <td>{{ log.total_emissions|floatformat:3 }}</td>
+                    <td>
+                        <span class="status-badge status-{{ log.status|lower }}">
+                            {{ log.get_status_display }}
+                        </span>
+                        {% if log.variance_flag %}
+                        <span class="variance-badge">{{ log.variance_percentage }}% variance</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No emission data submitted yet by this vendor.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Chart.js Global Configuration
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#4b5563';
+
+    // Color Palette
+    const colors = {
+        primary: '#14b8a6',
+        secondary: '#10b981',
+        accent: '#3b82f6',
+        warning: '#f59e0b',
+        danger: '#ef4444',
+        purple: '#a855f7',
+        pink: '#ec4899'
+    };
+
+    // 1. Monthly Emissions Line Chart
+    const monthlyCtx = document.getElementById('monthlyEmissionsChart').getContext('2d');
+    new Chart(monthlyCtx, {
+        type: 'line',
+        data: {
+            labels: {{ chart_labels| safe }},
+        datasets: [{
+            label: 'Total Emissions (kg CO₂e)',
+            data: {{ chart_emissions| safe }},
+        borderColor: colors.primary,
+        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+        borderWidth: 3,
+        fill: true,
+        tension: 0.4,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        pointBackgroundColor: colors.primary,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2
+            }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 15
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                padding: 12,
+                cornerRadius: 8,
+                titleFont: { size: 14, weight: 'bold' },
+                bodyFont: { size: 13 }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(0, 0, 0, 0.05)'
+                },
+                ticks: {
+                    callback: function (value) {
+                        return value.toFixed(0) + ' kg';
+                    }
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+    });
+
+    // 2. Category Pie Chart
+    const categoryCtx = document.getElementById('categoryPieChart').getContext('2d');
+    new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ category_labels| safe }},
+        datasets: [{
+            data: {{ category_data| safe }},
+        backgroundColor: [
+            colors.warning,
+            colors.danger,
+            colors.accent
+        ],
+        borderWidth: 3,
+        borderColor: '#fff',
+        hoverOffset: 15
+            }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 15,
+                    font: {
+                        size: 12,
+                        weight: '500'
+                    }
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                padding: 12,
+                cornerRadius: 8,
+                callbacks: {
+                    label: function (context) {
+                        const label = context.label || '';
+                        const value = context.parsed.toFixed(2);
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                        return label + ': ' + value + ' kg (' + percentage + '%)';
+                    }
+                }
+            }
+        }
+    }
+    });
+
+    // 3. Usage Bar Chart
+    const usageCtx = document.getElementById('usageBarChart').getContext('2d');
+    new Chart(usageCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ usage_labels| safe }},
+        datasets: [
+        {
+            label: 'Electricity (kWh)',
+            data: {{ electricity_usage_data| safe }},
+        backgroundColor: 'rgba(245, 158, 11, 0.7)',
+        borderColor: colors.warning,
+        borderWidth: 2,
+        borderRadius: 6
+                },
+        {
+            label: 'Fuel (L)',
+            data: {{ fuel_usage_data| safe }},
+        backgroundColor: 'rgba(239, 68, 68, 0.7)',
+        borderColor: colors.danger,
+        borderWidth: 2,
+        borderRadius: 6
+                },
+        {
+            label: 'Transport (km)',
+            data: {{ transport_distance_data| safe }},
+        backgroundColor: 'rgba(59, 130, 246, 0.7)',
+        borderColor: colors.accent,
+        borderWidth: 2,
+        borderRadius: 6
+                }
+    ]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 15
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                padding: 12,
+                cornerRadius: 8
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(0, 0, 0, 0.05)'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+    });
+
+    // 4. Stacked Emission Breakdown Chart
+    const breakdownCtx = document.getElementById('emissionBreakdownChart').getContext('2d');
+    new Chart(breakdownCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ monthly_breakdown_labels| safe }},
+        datasets: [
+        {
+            label: 'Electricity Emissions',
+            data: {{ monthly_electricity_emissions| safe }},
+        backgroundColor: 'rgba(245, 158, 11, 0.8)',
+        borderColor: colors.warning,
+        borderWidth: 2,
+        borderRadius: 6
+                },
+        {
+            label: 'Fuel Emissions',
+            data: {{ monthly_fuel_emissions| safe }},
+        backgroundColor: 'rgba(239, 68, 68, 0.8)',
+        borderColor: colors.danger,
+        borderWidth: 2,
+        borderRadius: 6
+                },
+        {
+            label: 'Transport Emissions',
+            data: {{ monthly_transport_emissions| safe }},
+        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+        borderColor: colors.accent,
+        borderWidth: 2,
+        borderRadius: 6
+                }
+    ]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 15
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                padding: 12,
+                cornerRadius: 8,
+                callbacks: {
+                    footer: function (items) {
+                        let sum = 0;
+                        items.forEach(item => sum += item.parsed.y);
+                        return 'Total: ' + sum.toFixed(2) + ' kg CO₂e';
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                stacked: true,
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(0, 0, 0, 0.05)'
+                },
+                ticks: {
+                    callback: function (value) {
+                        return value.toFixed(0) + ' kg';
+                    }
+                }
+            },
+            x: {
+                stacked: true,
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+    });
+</script>
+{% endblock %}

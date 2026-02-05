@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% block title %}Company Owner Registration - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <div class="register-icon">👔</div>
+            <h2>Company Owner Registration</h2>
+            <p>Create your company owner account</p>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>ℹ️ Important:</strong> Owner accounts have full administrative privileges including vendor approval,
+            activity monitoring, and data management.
+        </div>
+
+        <form method="post" class="register-form">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h3>👤 Account Information</h3>
+
+                <div class="alert alert-note">
+                    <strong>ℹ️ Note:</strong> Your username will be automatically set to your company registration
+                    number.
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" class="form-control" required autofocus
+                        placeholder="your.email@company.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" class="form-control" required
+                            placeholder="Create a strong password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirm">Confirm Password *</label>
+                        <input type="password" id="password_confirm" name="password_confirm" class="form-control"
+                            required placeholder="Re-enter your password">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🏢 Company Information</h3>
+
+                <div class="form-group">
+                    <label for="company_name">Company Name *</label>
+                    <input type="text" id="company_name" name="company_name" class="form-control" required
+                        placeholder="Your Company Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="registration_no">Company Registration Number *</label>
+                    <input type="text" id="registration_no" name="registration_no" class="form-control" required
+                        placeholder="e.g., REG2024001">
+                    <small class="form-hint">Unique registration number for your company</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📞 Additional Information (Optional)</h3>
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control"
+                        placeholder="Your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91-XXX-XXXXXXX">
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>🔑 Owner Account Privileges:</strong>
+                <ul>
+                    <li>✅ Approve or reject vendor registrations</li>
+                    <li>📊 Monitor all vendor activities in real-time</li>
+                    <li>🏢 Manage company records and data</li>
+                    <li>👥 View detailed vendor information</li>
+                    <li>🗑️ Safely clear vendor data while preserving credentials</li>
+                    <li>⚙️ Full administrative access to the system</li>
+                </ul>
+            </div>
+
+            <button type="submit" class="btn btn-owner btn-block">
+                Create Owner Account
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <p>Already have an account? <a href="{% url 'owner_login' %}">Login as Owner</a></p>
+            <p><a href="{% url 'home' %}">← Back to Home</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .register-container {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .register-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .register-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .register-header h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+    .register-header p {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+        border-left: 4px solid #f5576c;
+        color: #9f1239;
+    }
+
+    .alert-note {
+        background: #dbeafe;
+        border-left: 4px solid #3b82f6;
+        color: #1e40af;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .register-form {
+        margin-bottom: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+    .form-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .form-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: #374151;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #f5576c;
+        box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1);
+    }
+
+    .form-hint {
+        display: block;
+        margin-top: 5px;
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, rgba(240, 147, 251, 0.05) 0%, rgba(245, 87, 108, 0.05) 100%);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 4px solid #f5576c;
+    }
+
+    .info-box strong {
+        color: #f5576c;
+        display: block;
+        margin-bottom: 12px;
+        font-size: 1rem;
+    }
+
+    .info-box ul {
+        margin: 0;
+        padding: 0 0 0 20px;
+        color: #6b7280;
+        line-height: 1.9;
+    }
+
+    .info-box li {
+        margin-bottom: 8px;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        text-align: center;
+        font-size: 1.05rem;
+    }
+
+    .btn-owner {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .btn-owner:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+    }
+
+    .btn-block {
+        width: 100%;
+        display: block;
+    }
+
+    .register-footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .register-footer p {
+        margin: 8px 0;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .register-footer a {
+        color: #f5576c;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .register-card {
+            padding: 30px 20px;
+        }
+
+        .register-header h2 {
+            font-size: 1.6rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

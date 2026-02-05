@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Approval - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="pending-container">
+    <div class="pending-card">
+        <div class="pending-icon">⏳</div>
+        <h2>Account Pending Approval</h2>
+        <p class="status-message">Your vendor account is waiting for approval from the Company Owner.</p>
+
+        <div class="info-box">
+            <div class="info-item">
+                <strong>Username:</strong> {{ user.username }}
+            </div>
+            <div class="info-item">
+                <strong>Email:</strong> {{ user.email }}
+            </div>
+            <div class="info-item">
+                <strong>Company:</strong> {{ user.company_name }}
+            </div>
+            <div class="info-item">
+                <strong>Status:</strong> <span class="badge badge-warning">Pending Approval</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>What happens next?</h3>
+            <ol>
+                <li>The Company Owner will review your registration request</li>
+                <li>You will receive an email notification once your account is approved</li>
+                <li>After approval, you can log in and access the full vendor portal</li>
+            </ol>
+        </div>
+
+        <div class="pending-footer">
+            <p class="help-text">
+                If you have any questions, please contact your Company Owner directly.
+            </p>
+            <a href="{% url 'accounts:logout' %}" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .pending-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .pending-card {
+        background: white;
+        padding: 50px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .pending-icon {
+        font-size: 5rem;
+        margin-bottom: 20px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+    }
+
+    .pending-card h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: #1f2937;
+    }
+
+    .status-message {
+        color: #6b7280;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+    .info-item {
+        margin-bottom: 12px;
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-item strong {
+        color: #374151;
+        margin-right: 10px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-warning {
+        background: #fbbf24;
+        color: #78350f;
+    }
+
+    .instructions {
+        text-align: left;
+        margin-bottom: 30px;
+        padding: 25px;
+        background: rgba(102, 126, 234, 0.03);
+        border-radius: 12px;
+    }
+
+    .instructions h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: #667eea;
+    }
+
+    .instructions ol {
+        margin-left: 20px;
+        color: #6b7280;
+        line-height: 1.8;
+    }
+
+    .instructions li {
+        margin-bottom: 10px;
+    }
+
+    .pending-footer {
+        padding-top: 25px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .help-text {
+        color: #6b7280;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(107, 114, 128, 0.4);
+    }
+
+    @media (max-width: 480px) {
+        .pending-card {
+            padding: 30px 20px;
+        }
+
+        .pending-card h2 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}

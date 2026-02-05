@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendor Registration - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <div class="register-icon">👤</div>
+            <h2>Vendor Registration</h2>
+            <p>Create your vendor account</p>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>ℹ️ Important:</strong> Enter the company registration number provided by your company owner. The
+            company name will be automatically filled from our records.
+        </div>
+
+        <form method="post" class="register-form">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h3>Account Information</h3>
+
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" name="username" class="form-control" required autofocus
+                        placeholder="Choose a username">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" class="form-control" required
+                        placeholder="your.email@company.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" class="form-control" required
+                            placeholder="Create a strong password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirm">Confirm Password *</label>
+                        <input type="password" id="password_confirm" name="password_confirm" class="form-control"
+                            required placeholder="Re-enter your password">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🏢 Company Identification</h3>
+                <p class="section-note">Enter your company registration number - company name will be auto-filled</p>
+
+                <div class="form-group">
+                    <label for="registration_no">Company Registration Number *</label>
+                    <input type="text" id="registration_no" name="registration_no" class="form-control" required
+                        placeholder="e.g., TECH2024001">
+                    <small class="form-hint">Must match the registration number provided by your company owner</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Additional Information</h3>
+
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <input type="text" id="industry" name="industry" class="form-control"
+                        placeholder="e.g., Manufacturing, Technology">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" class="form-control" placeholder="Street address">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" class="form-control" placeholder="City">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" class="form-control" placeholder="State">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postal_code">Postal Code</label>
+                        <input type="text" id="postal_code" name="postal_code" class="form-control"
+                            placeholder="Postal code">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact_person">Contact Person</label>
+                        <input type="text" id="contact_person" name="contact_person" class="form-control"
+                            placeholder="Full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_phone">Contact Phone</label>
+                        <input type="tel" id="contact_phone" name="contact_phone" class="form-control"
+                            placeholder="+91-XXX-XXXXXXX">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>📋 What happens after registration?</strong>
+                <ol>
+                    <li>Your account will be created in <strong>pending</strong> status</li>
+                    <li>The company owner will receive an approval request</li>
+                    <li>You'll get an email notification once approved</li>
+                    <li>After approval, you can access the full vendor portal</li>
+                </ol>
+            </div>
+
+            <button type="submit" class="btn btn-vendor btn-block">
+                Register Vendor Account
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <p>Already have an account? <a href="{% url 'vendor_login' %}">Login as Vendor</a></p>
+            <p><a href="{% url 'home' %}">← Back to Home</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .register-container {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .register-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .register-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .register-header h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+    .register-header p {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .alert-info {
+        background: #dbeafe;
+        border-left: 4px solid #3b82f6;
+        color: #1e40af;
+    }
+
+    .register-form {
+        margin-bottom: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+    .form-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .form-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        color: #374151;
+    }
+
+    .section-note {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-hint {
+        display: block;
+        margin-top: 5px;
+        color: #f59e0b;
+        font-size: 0.85rem;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 4px solid #667eea;
+    }
+
+    .info-box strong {
+        color: #667eea;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .info-box ol {
+        margin: 10px 0 0 20px;
+        color: #6b7280;
+        line-height: 1.8;
+    }
+
+    .info-box li {
+        margin-bottom: 8px;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        text-align: center;
+        font-size: 1.05rem;
+    }
+
+    .btn-vendor {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-vendor:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-block {
+        width: 100%;
+        display: block;
+    }
+
+    .register-footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .register-footer p {
+        margin: 8px 0;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .register-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .register-card {
+            padding: 30px 20px;
+        }
+
+        .register-header h2 {
+            font-size: 1.6rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

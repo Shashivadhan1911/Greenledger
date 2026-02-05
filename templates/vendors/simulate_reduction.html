@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Simulate Reduction - GreenLedger{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Emission Reduction Simulator</h2>
+    <p class="subtitle">What-if analysis: See the impact of reducing your operational usage</p>
+
+    {% if latest_log %}
+    <div class="form-section">
+        <h3>Current Baseline ({{ latest_log.reporting_month }}/{{ latest_log.reporting_year }})</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Electricity</h3>
+                    <p class="stat-value">{{ latest_log.electricity_usage }} kWh</p>
+                    <p class="stat-detail">{{ latest_log.electricity_emissions|floatformat:3 }} kg CO₂e</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Fuel</h3>
+                    <p class="stat-value">{{ latest_log.fuel_usage }} L</p>
+                    <p class="stat-detail">{{ latest_log.fuel_emissions|floatformat:3 }} kg CO₂e</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Transport</h3>
+                    <p class="stat-value">{{ latest_log.transport_distance }} km</p>
+                    <p class="stat-detail">{{ latest_log.transport_emissions|floatformat:3 }} kg CO₂e</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Total</h3>
+                    <p class="stat-value">{{ latest_log.total_emissions|floatformat:3 }} kg</p>
+                    <p class="stat-detail">CO₂e emissions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" class="emission-form">
+        {% csrf_token %}
+
+        <div class="form-section">
+            <h3>Reduction Scenarios</h3>
+            <p class="help-text">Enter percentage reductions to simulate impact</p>
+
+            <div class="form-group">
+                <label for="electricity_reduction">Reduce Electricity by (%)</label>
+                <input type="number" id="electricity_reduction" name="electricity_reduction" step="0.1" min="0"
+                    max="100" value="0" class="form-control">
+                <small class="form-help">e.g., 10 for 10% reduction</small>
+            </div>
+
+            <div class="form-group">
+                <label for="fuel_reduction">Reduce Fuel by (%)</label>
+                <input type="number" id="fuel_reduction" name="fuel_reduction" step="0.1" min="0" max="100" value="0"
+                    class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="transport_reduction">Reduce Transport by (%)</label>
+                <input type="number" id="transport_reduction" name="transport_reduction" step="0.1" min="0" max="100"
+                    value="0" class="form-control">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simulate</button>
+            <a href="{% url 'vendors:vendor_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </form>
+
+    {% if simulation_result %}
+    <div class="form-section" style="background: #e7f3ff; border-left: 4px solid var(--primary-color);">
+        <h3>Simulation Results</h3>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Original Emissions</h3>
+                    <p class="stat-value">{{ simulation_result.original_total|floatformat:3 }} kg</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Simulated Emissions</h3>
+                    <p class="stat-value" style="color: var(--success-color);">{{
+                        simulation_result.simulated_total|floatformat:3 }} kg</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <h3>Reduction Achieved</h3>
+                    <p class="stat-value" style="color: var(--success-color);">{{
+                        simulation_result.reduction_kg|floatformat:3 }} kg</p>
+                    <p class="stat-detail">{{ simulation_result.reduction_percent }}% reduction</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <h4>Breakdown:</h4>
+            <ul>
+                <li>Electricity: {{ simulation_result.simulated_emissions.electricity_emissions|floatformat:3 }} kg CO₂e
+                </li>
+                <li>Fuel: {{ simulation_result.simulated_emissions.fuel_emissions|floatformat:3 }} kg CO₂e</li>
+                <li>Transport: {{ simulation_result.simulated_emissions.transport_emissions|floatformat:3 }} kg CO₂e
+                </li>
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="info-box">
+        <h4>No Data Available</h4>
+        <p>You need to submit at least one emission record before using the simulator.</p>
+        <a href="{% url 'vendors:submit_emission' %}" class="btn btn-primary" style="margin-top: 1rem;">Submit Emission
+            Data</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+# GreenLedger - ESG Compliance Platform
+# Python Dependencies
+
+# Core Framework
+Django==6.0.1
+
+# Database
+mysqlclient==2.2.7
+
+# PDF Generation
+reportlab==4.4.4
+
+# Optional: If mysqlclient installation fails on Windows
+# pymysql==1.1.0
+
+# Development Dependencies (Optional)
+# django-debug-toolbar==4.2.0
+# pytest-django==4.7.0
